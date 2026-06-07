@@ -7,7 +7,6 @@ set -e
 REPO="BeatPitch/Typpo-Figma-Plugin-Releases"
 INSTALL_DIR="$HOME/Library/Application Support/Typpo Figma Plugin"
 DOCS_URL="https://beatpitch.github.io/Figma-Plugin-Docs/"
-DEMO_FIGMA_URL="figma://design/3bsQIPXSEG7b2HH7eK0Bpg/Untitled?node-id=0-1"
 TMP_DIR=$(mktemp -d)
 
 cleanup() { rm -rf "$TMP_DIR"; }
@@ -58,9 +57,13 @@ open -R "$INSTALL_DIR/manifest.json"
 echo "  → Opening docs…"
 open "$DOCS_URL"
 
-# Open Figma demo file
-if [[ "$DEMO_FIGMA_URL" != *"REPLACE"* ]]; then
-  open "$DEMO_FIGMA_URL" 2>/dev/null || true
+# Open the bundled Figma file if present — gives them their own editable copy.
+FIG_FILE=$(find "$TMP_DIR" -name "*.fig" | head -1)
+if [ -n "$FIG_FILE" ]; then
+  echo "  → Opening Figma template file…"
+  open "$FIG_FILE"
+  # Brief pause so Figma picks up the file before tmp cleanup
+  sleep 3
 fi
 
 echo ""
