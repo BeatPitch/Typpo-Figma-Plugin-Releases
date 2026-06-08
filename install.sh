@@ -5,7 +5,7 @@
 set -e
 
 REPO="BeatPitch/Typpo-Figma-Plugin-Releases"
-INSTALL_DIR="$HOME/Library/Application Support/Typpo Figma Plugin"
+INSTALL_DIR="$HOME/Documents/Typpo Figma Plugin"
 DOCS_URL="https://beatpitch.github.io/Figma-Plugin-Docs/"
 TMP_DIR=$(mktemp -d)
 
